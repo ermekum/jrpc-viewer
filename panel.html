@@ -12,17 +12,43 @@
         <header class="sidebar-header">
           <div class="title-row">
             <h1>Запросы <span id="request-count" class="request-count">0</span></h1>
-            <button id="clear-button" class="icon-button" type="button" title="Очистить список" aria-label="Очистить список">🗑</button>
+            <div class="title-actions">
+              <button id="filters-button" class="icon-button" type="button" title="Фильтры и экспорт" aria-label="Фильтры и экспорт" aria-expanded="false" aria-controls="request-controls">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M2 4h4m4 0h4M2 12h7m4 0h1" />
+                  <circle cx="8" cy="4" r="2" /><circle cx="11" cy="12" r="2" />
+                </svg>
+              </button>
+              <button id="clear-button" class="icon-button" type="button" title="Очистить список" aria-label="Очистить список">🗑</button>
+            </div>
           </div>
-          <label class="filter-field">
-            <span class="sr-only">Поиск</span>
-            <input id="search-input" type="search" placeholder="Метод, ответ, URL..." autocomplete="off" />
-          </label>
-          <label class="filter-field">
-            <span class="sr-only">Сервис в URL</span>
-            <input id="service-input" type="search" placeholder="Сервис в Request URL..." list="service-options" autocomplete="off" />
-            <datalist id="service-options"></datalist>
-          </label>
+          <div id="request-controls" class="request-controls hidden">
+            <label class="filter-field">
+              <span class="sr-only">Поиск</span>
+              <input id="search-input" type="search" placeholder="Метод, ответ, URL..." autocomplete="off" />
+            </label>
+            <label class="filter-field">
+              <span class="sr-only">Сервис в URL</span>
+              <input id="service-input" type="search" placeholder="Сервис в Request URL..." list="service-options" autocomplete="off" />
+              <datalist id="service-options"></datalist>
+            </label>
+            <div class="filter-row">
+              <label>Показать
+                <select id="status-filter">
+                  <option value="all">Все запросы</option>
+                  <option value="errors">Ошибки HTTP / RPC</option>
+                  <option value="pending">Выполняются</option>
+                  <option value="slow">Медленные</option>
+                </select>
+              </label>
+              <label>Медленнее, мс <input id="slow-ms" type="number" min="0" value="1000" step="100" /></label>
+            </div>
+            <div class="export-controls">
+              <button id="export-button" class="secondary-button" type="button">Экспорт JSON</button>
+              <label title="Маскируются известные секретные поля JSON, заголовки авторизации и параметры URL. Неструктурированные тела исключаются."><input id="redact-export" type="checkbox" checked /> Скрыть секреты</label>
+            </div>
+          </div>
+          <div id="notice" class="body-warning hidden" role="status"></div>
         </header>
         <div id="request-list" class="request-list"></div>
       </aside>
@@ -41,6 +67,10 @@
               <button id="copy-json-button" class="secondary-button" type="button" disabled>Копировать JSON</button>
             </div>
           </header>
+          <div class="view-controls">
+            <label>Вид JSON <select id="json-mode"><option value="tree">Дерево</option><option value="text">Текст</option></select></label>
+            <select id="batch-select" class="hidden" aria-label="Вызов в batch"></select>
+          </div>
           <div id="request-panel" class="tab-panel"></div>
           <div id="response-panel" class="tab-panel hidden"></div>
           <div id="info-panel" class="tab-panel hidden"></div>

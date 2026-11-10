@@ -1,6 +1,11 @@
 {
   "private": true,
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "check": "node scripts/check.mjs"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
   }
 }

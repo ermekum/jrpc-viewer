@@ -40,7 +40,7 @@ body {
   font: 12px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-button, input { font: inherit; color: inherit; }
+button, input, select { font: inherit; color: inherit; }
 
 .app {
   display: grid;
@@ -62,8 +62,10 @@ button, input { font: inherit; color: inherit; }
   background: var(--surface);
 }
 
-.sidebar-header { display: grid; flex: none; gap: 8px; padding: 10px; border-bottom: 1px solid var(--border); }
+.sidebar-header { display: grid; flex: none; gap: 8px; padding: 10px; border-bottom: 1px solid var(--border); max-height: 60%; overflow-y: auto; }
 .title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.title-actions { display: flex; flex: none; gap: 6px; }
+.request-controls { display: grid; min-width: 0; gap: 8px; }
 h1 { margin: 0; font-size: 16px; font-weight: 600; }
 .request-count { color: var(--muted); font-size: 11px; font-weight: 500; }
 
@@ -74,8 +76,11 @@ h1 { margin: 0; font-size: 16px; font-weight: 600; }
   cursor: pointer;
 }
 
-.icon-button { width: 28px; height: 28px; padding: 0; }
+.icon-button { display: inline-grid; place-items: center; position: relative; width: 28px; height: 28px; padding: 0; }
 .icon-button:hover, .secondary-button:hover { background: var(--surface-hover); }
+.icon-button.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.icon-button.has-filters::after { content: ''; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.icon-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .filter-field input {
   width: 100%;
@@ -180,4 +185,22 @@ button:disabled { cursor: default; opacity: .45; }
 @media (max-width: 700px) {
   .app { grid-template-columns: minmax(220px, 40%) 1fr; }
   .info-row, .header-row { grid-template-columns: 1fr; gap: 2px; }
+}
+
+.filter-row { display: grid; grid-template-columns: minmax(0, 1fr) 100px; gap: 8px; }
+.filter-row label, .view-controls label { display: grid; gap: 4px; color: var(--muted); }
+.filter-row select, .filter-row input, .view-controls select { width: 100%; min-width: 0; border: 1px solid var(--border); border-radius: 5px; background: var(--background); padding: 5px; color: var(--text); }
+.export-controls, .view-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.export-controls label { display: flex; align-items: center; gap: 4px; }
+.view-controls { padding: 8px 14px; border-bottom: 1px solid var(--border); }
+#batch-select { max-width: min(100%, 420px); }
+.body-warning { padding: 8px 12px; background: var(--accent-soft); overflow-wrap: anywhere; }
+.json-tree { padding: 14px; font: 12px/1.6 ui-monospace, monospace; overflow-wrap: anywhere; }
+.json-children { padding-left: 18px; border-left: 1px solid var(--border); }
+.json-branch summary { cursor: pointer; color: var(--accent); }
+.json-leaf { white-space: pre-wrap; }
+.json-limit { color: var(--muted); font-style: italic; }
+@media (max-width: 500px) {
+  .app { grid-template-columns: minmax(160px, 40%) minmax(0, 1fr); }
+  .filter-row { grid-template-columns: 1fr; }
 }

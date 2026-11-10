@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "jrpc viewer",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "JRPC viewer",
   "icons": {
     "16": "icon.png",
@@ -10,12 +10,21 @@
     "128": "icon.png"
   },
   "devtools_page": "index.html",
-  "permissions": ["tabs", "activeTab", "webRequest"],
-  "host_permissions": ["<all_urls>"],
+  "permissions": [
+    "tabs",
+    "activeTab",
+    "webRequest",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
   "action": {
     "default_title": "Go to"
   },
   "background": {
-    "service_worker": "background.js"
-  }
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "minimum_chrome_version": "114"
 }
